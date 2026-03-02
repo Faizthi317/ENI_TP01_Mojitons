@@ -6,14 +6,13 @@
 <h1>Recettes</h1>
 
 <form id="search-form" method="get">
-  <input id="search-input" name="q" placeholder="Rechercher par nom..." value="{{ q }}">
   <select id="category-select" name="category">
     <option value="">Toutes catégories</option>
     {% for value,label in categories %}
       <option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ label }}</option>
     {% endfor %}
   </select>
-  <button type="submit">Rechercher</button>
+  <input id="search-input" name="q" placeholder="Rechercher par nom..." value="{{ q }}">
   <a class="pill" href="{% url 'recipes:list' %}">Reset</a>
 </form>
 

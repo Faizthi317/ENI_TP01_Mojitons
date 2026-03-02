@@ -9,13 +9,20 @@
 </head>
 <body>
 <header>
-  <strong>🍳 Mojitons</strong>
-  <span class="muted">— recettes & cocktails</span>
+  <div class="brand">
+    <div class="brand-logo-frame">
+      <img class="brand-logo" src="{% static 'recipes/images/logo-mojitons.png' %}" alt="Logo Mojitons">
+    </div>
+    <span class="muted">Recettes & cocktails</span>
+  </div>
   <a class="admin-link" href="{% url 'admin:login' %}?next={% url 'admin:index' %}">Espace admin</a>
 </header>
 <main>
   {% block content %}{% endblock %}
 </main>
+<footer class="mini-footer">
+  <small>© Mojitons by Mesmin Thibault</small>
+</footer>
 {% block scripts %}{% endblock %}
 </body>
 </html>
