@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  {% load static %}
+  <meta charset="utf-8">
+  <title>{% block title %}Mojitons{% endblock %}</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{% static 'recipes/styles.css' %}">
+</head>
+<body>
+<header>
+  <strong>🍳 Mojitons</strong>
+  <span class="muted">— recettes & cocktails</span>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

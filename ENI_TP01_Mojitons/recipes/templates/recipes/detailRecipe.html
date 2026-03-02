@@ -1,0 +1,29 @@
+{% extends "recipes/base.html" %}
+{% block title %}{{ recipe.title }}{% endblock %}
+
+{% block content %}
+<a class="pill" href="{% url 'recipes:list' %}">← Retour</a>
+
+<h1 class="recipe-title">{{ recipe.title }}</h1>
+<p class="muted">
+  <span class="pill">{{ recipe.get_category_display }}</span>
+  · ⏱️ {{ recipe.prep_time_minutes }} min
+  · 🍽️ {{ recipe.portions }} portions
+  · ⭐ {{ recipe.get_difficulty_display }}
+</p>
+
+{% if recipe.image %}
+  <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}" class="recipe-image">
+{% endif %}
+
+<h2>Ingrédients</h2>
+<pre>{{ recipe.ingredients }}</pre>
+
+<h2>Étapes</h2>
+<pre>{{ recipe.steps }}</pre>
+
+{% if recipe.utensils %}
+  <h2>Ustensiles</h2>
+  <pre>{{ recipe.utensils }}</pre>
+{% endif %}
+{% endblock %}
