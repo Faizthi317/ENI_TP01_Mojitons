@@ -121,3 +121,9 @@ STATIC_URL = '/static/'
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+KEYCLOAK_BASE_URL = "http://localhost:8080"
+KEYCLOAK_REALM = "master"
+KEYCLOAK_CLIENT_ID = "django-client-mojitons"
+KEYCLOAK_CLIENT_SECRET = "dvdi8SvgMidTdn9QO3tdmufuMoMv8CSG"
+KEYCLOAK_REDIRECT_URI = "http://127.0.0.1:8000/auth/callback/"

@@ -109,14 +109,32 @@ pre {
     border-radius: 12px;
 }
 
-.admin-link {
+.header-actions {
     position: absolute;
     right: 16px;
     top: 16px;
+    display: flex;
+    gap: 8px;
+}
+
+.admin-link,
+.keycloak-link {
     background: #fff;
     color: #111;
     padding: 8px 12px;
     border-radius: 10px;
+}
+
+.admin-link {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+}
+
+.keycloak-link {
+    position: absolute;
+    left: 16px;
+    top: 16px;
 }
 
 .recipe-card-title {

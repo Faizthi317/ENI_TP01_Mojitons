@@ -9,6 +9,11 @@
 </head>
 <body>
 <header>
+  {% if request.session.access_token %}
+    <a class="keycloak-link" href="{% url 'kc_logout' %}">Logout</a>
+  {% else %}
+    <a class="keycloak-link" href="{% url 'kc_login' %}">Login Keycloak</a>
+  {% endif %}
   <div class="brand">
     <div class="brand-logo-frame">
       <img class="brand-logo" src="{% static 'recipes/images/logo-mojitons.png' %}" alt="Logo Mojitons">

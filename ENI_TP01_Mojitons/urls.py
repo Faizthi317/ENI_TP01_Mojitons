@@ -19,9 +19,14 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+from ENI_TP01_Mojitons.recipes import oidc_views
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("ENI_TP01_Mojitons.recipes.urls")),
+    path("auth/login/", oidc_views.login, name="kc_login"),
+    path("auth/callback/", oidc_views.callback, name="kc_callback"),
+    path("auth/logout/", oidc_views.logout, name="kc_logout"),
 ]
 
 if settings.DEBUG:
