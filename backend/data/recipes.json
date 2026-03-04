@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1,
+    "title": "Mojito",
+    "category": "cocktail",
+    "prep_time_minutes": 5,
+    "image_url": "",
+    "portions": 1,
+    "difficulty": 1,
+    "ingredients": "Menthe\nCitron vert\nSucre de canne\nRhum\nEau gazeuse\nGlaçons",
+    "steps": "Mettre menthe + sucre\nAjouter citron\nAjouter glaçons\nAjouter rhum\nCompléter eau gazeuse\nMélanger",
+    "utensils": "",
+    "created_at": "2026-03-03T12:59:40.078Z"
+  }
+]
