@@ -5,7 +5,7 @@ const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 
-const recipeRoutes = require("./routes/recipes.routes");
+const recipeRoutes = require("./routes/recipes");
 
 const app = express();
 
@@ -28,7 +28,21 @@ app.use(limiter);
 /*
 Middleware
 */
-app.use(cors());
+const allowedOrigins = (process.env.CORS_ORIGINS || "http://127.0.0.1:8000,http://localhost:8000")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("CORS not allowed"));
+    },
+  })
+);
 app.use(express.json());
 
 /*

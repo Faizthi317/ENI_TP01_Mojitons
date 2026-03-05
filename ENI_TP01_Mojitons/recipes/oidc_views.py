@@ -1,3 +1,4 @@
+import logging
 import secrets
 import requests
 from urllib.parse import urlencode
@@ -5,6 +6,8 @@ from django.conf import settings
 from django.shortcuts import redirect
 from django.http import HttpResponse
 from django.urls import reverse
+
+logger = logging.getLogger(__name__)
 
 def login(request):
     state = secrets.token_urlsafe(16)
@@ -33,7 +36,8 @@ def callback(request):
     if request.GET.get("error"):
         error = request.GET.get("error")
         description = request.GET.get("error_description", "")
-        return HttpResponse(f"OIDC error: {error}. {description}", status=400)
+        logger.warning("OIDC callback error: %s - %s", error, description)
+        return HttpResponse("OIDC authentication error.", status=400)
 
     code = request.GET.get("code")
     state = request.GET.get("state")
@@ -68,8 +72,9 @@ def callback(request):
 
     r = requests.post(token_url, data=data, timeout=10)
     if not r.ok:
+        logger.warning("Keycloak token exchange failed: %s - %s", r.status_code, r.text)
         return HttpResponse(
-            f"Token exchange failed ({r.status_code}): {r.text}",
+            "Token exchange failed.",
             status=401,
         )
     tokens = r.json()
